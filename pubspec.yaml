@@ -1,6 +1,6 @@
 name: flutter_easy_seo_sync
 description: "Testing mock suites and utility harnesses for flutter_easy_seo ecosystem."
-version: 1.0.0
+version: 1.0.1
 homepage: https://github.com/lxandr-at/flutter_easy_seo_sync
 
 environment:
@@ -12,7 +12,7 @@ dependencies:
     sdk: flutter
   flutter_test:
     sdk: flutter
-  flutter_easy_seo: ^1.0.5
+  flutter_easy_seo: ^1.0.7
   meta: ^1.18.0
   path: ^1.9.1
   http: ^1.6.0

@@ -164,6 +164,53 @@ class SEOSyncService {
     );
   }
 
+  /// Sends an XML sitemap to the backend for indexing.
+  ///
+  /// The [sitemapXmlContent] string is uploaded as a multipart file to
+  /// the `{apiUrl}/generatedSitemap` endpoint.
+  ///
+  /// When [forceIOClient] is `true`, a custom [IOClient] is created that
+  /// bypasses bad-certificate errors for `localhost`, `127.0.0.1`, and
+  /// Android emulator addresses (`10.0.2.*`) in debug mode. Use this for
+  /// local development with self-signed certificates.
+  Future<void> sendLlms({
+    required String llmsContent,
+    required String llmsFullContent,
+    bool forceIOClient = false,
+  }) async {
+    final url = Uri.parse('$apiUrl/generatedLlms');
+    if (llmsContent.isNotEmpty) {
+      final file = http.MultipartFile.fromString(
+        'file',
+        llmsContent,
+        filename: "llms.txt",
+        contentType: MediaType('text', 'plain'),
+      );
+      await _sendMultipart(
+        url: url,
+        file: file,
+        fields: {'app_name': appName},
+        context: 'Llms Sync',
+        forceIOClient: forceIOClient,
+      );
+    }
+    if (llmsFullContent.isNotEmpty) {
+      final file = http.MultipartFile.fromString(
+        'file',
+        llmsFullContent,
+        filename: "llms-full.txt",
+        contentType: MediaType('text', 'plain'),
+      );
+      await _sendMultipart(
+        url: url,
+        file: file,
+        fields: {'app_name': appName},
+        context: 'Llms full Sync',
+        forceIOClient: forceIOClient,
+      );
+    }
+  }
+
   /// Centralized logging helper for consistent response management
   void _logResponse(String context, http.Response response) {
     if (response.statusCode == 200 || response.statusCode == 201) {
