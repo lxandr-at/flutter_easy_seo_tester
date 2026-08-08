@@ -1,3 +1,7 @@
+## 1.1.0
+- **License:** Relicensed to Apache 2.0.
+- **Infrastructure:** Paid turnkey server stacks are now decoupled from the package and managed via Polar.
+- Updated Readme.md.
 ## 1.0.1
 - Added sendLlms() to seo_sycn_service.dart
 ## 1.0.0
